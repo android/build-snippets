@@ -1,0 +1,57 @@
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.example.android.buildlogic.conventions
+
+import com.example.android.buildlogic.internal.BasePlugin
+import com.example.android.buildlogic.internal.Plugins
+import org.gradle.api.JavaVersion
+import org.gradle.api.Plugin
+import org.gradle.api.Project
+import org.gradle.api.plugins.JavaPluginExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+
+/**
+ * ```
+ * plugins {
+ *   id("best-practices.jvm.lib")
+ * }
+ * ```
+ */
+@Suppress("unused")
+abstract class JvmLibConventionPlugin : Plugin<Project> {
+  override fun apply(target: Project): Unit = target.run {
+    pluginManager.run {
+      apply(Plugins.KOTLIN_JVM)
+    }
+    BasePlugin(this).configure()
+
+    configure()
+  }
+
+  private fun Project.configure() {
+    extensions.configure(JavaPluginExtension::class.java) { java ->
+      java.sourceCompatibility = JavaVersion.VERSION_11
+      java.targetCompatibility = JavaVersion.VERSION_11
+    }
+    extensions.configure(KotlinJvmProjectExtension::class.java) { kotlin ->
+      kotlin.compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+      }
+    }
+  }
+}
