@@ -19,6 +19,7 @@ package com.example.android.buildlogic.internal.android
 import com.android.build.api.dsl.CommonExtension
 import org.gradle.api.JavaVersion
 
+// [START android_build_large_projects_common_configuration]
 internal class CommonConfiguration(
   private val commonExtension: CommonExtension,
 ) {
@@ -40,3 +41,4 @@ internal class CommonConfiguration(
     }
   }
 }
+// [END android_build_large_projects_common_configuration]
