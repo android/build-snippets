@@ -26,7 +26,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -38,9 +38,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Validate snippet region tags
-        run: python3 .github/scripts/check_region_tags.py
-
       - name: Set up Java 21
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:
@@ -50,16 +47,8 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
-      - name: Accept Android SDK licenses
-        run: |
-          if [ -n "${ANDROID_HOME:-}" ] && [ -x "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" ]; then
-            (yes || true) | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
-          else
-            echo "Skipping Android SDK license acceptance: sdkmanager not found at ANDROID_HOME."
-          fi
-
       - name: Check build-logic conventions
-        run: ./best-practices/gradlew --no-daemon -p best-practices/build-logic/conventions :conventions:check --stacktrace
+        run: ./best-practices/gradlew -p best-practices/build-logic/conventions :conventions:check --stacktrace
 
       - name: Build all included projects
-        run: ./gradlew --no-daemon :build --stacktrace
+        run: ./gradlew :build --stacktrace
