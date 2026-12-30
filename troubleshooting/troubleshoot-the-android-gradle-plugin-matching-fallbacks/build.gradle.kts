@@ -30,8 +30,10 @@ android {
 /*
  * "Could not determine the dependencies of task …" with matchingFallbacks fix
  */
+// [START android_build_troubleshoot_matching_fallbacks]
 android {
   flavorDimensions += "element"
   productFlavors { create("fire") { dimension = "element" } }
   buildTypes { create("staging") { matchingFallbacks += listOf("debug", "release") } }
 }
+// [END android_build_troubleshoot_matching_fallbacks]

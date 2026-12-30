@@ -29,11 +29,13 @@ android {
   }
 }
 
+// [START android_build_optimize_your_build_locale_filters]
 androidComponents {
   onVariants(selector().withBuildType("debug")) { debug ->
     debug.androidResources.localeFilters.addAll("fr")
   }
 }
+// [END android_build_optimize_your_build_locale_filters]
 
 /*
  * Use static build config values with your debug build
@@ -86,6 +88,8 @@ android {
 /*
  * Use non-transitive R classes
  */
+// [START android_build_optimize_your_build_resource_prefix]
 android {
   resourcePrefix = "unique_name_for_module_"
 }
+// [END android_build_optimize_your_build_resource_prefix]
