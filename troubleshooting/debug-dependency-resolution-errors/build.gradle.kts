@@ -52,16 +52,19 @@ androidComponents {
 /*
  * Exclude dependencies from any configuration
  */
+// [START android_build_dependency_resolution_errors_exclude_any_configuration]
 androidComponents {
   onVariants(selector().all()) { variant ->
     variant.compileConfiguration.exclude(group = "junit", module = "junit")
     variant.runtimeConfiguration.exclude(group = "junit", module = "junit")
   }
 }
+// [END android_build_dependency_resolution_errors_exclude_any_configuration]
 
 /*
  * Fail the build when a forbidden dependency is present
  */
+// [START android_build_dependency_resolution_errors_reject_forbidden_dependency]
 dependencies {
   constraints {
     api("junit:junit") {
@@ -71,12 +74,15 @@ dependencies {
     }
   }
 }
+// [END android_build_dependency_resolution_errors_reject_forbidden_dependency]
 
 /*
  * Consistent resolution within a module
  */
+// [START android_build_dependency_resolution_errors_consistent_within_module]
 androidComponents {
   onVariants(selector().all()) { variant ->
     variant.compileConfiguration.shouldResolveConsistentlyWith(variant.runtimeConfiguration)
   }
 }
+// [END android_build_dependency_resolution_errors_consistent_within_module]

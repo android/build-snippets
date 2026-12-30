@@ -74,6 +74,7 @@ include(":troubleshoot-the-android-gradle-plugin-matching-fallbacks")
 /*
  * Fix the metadata locally with a component metadata rule
  */
+// [START android_build_dependency_resolution_errors_component_metadata_rule]
 @CacheableRule
 abstract class SomeLibraryRule : ComponentMetadataRule {
 
@@ -91,3 +92,4 @@ dependencyResolutionManagement {
     withModule<SomeLibraryRule>("com.android.tools.build:gradle-api")
   }
 }
+// [END android_build_dependency_resolution_errors_component_metadata_rule]

@@ -30,15 +30,18 @@ android {
 /*
  * "Could not determine the dependencies of task …"
  */
+// [START android_build_troubleshoot_variant_matching_error]
 android {
   flavorDimensions += "element"
   productFlavors { create("fire") { dimension = "element" } }
   buildTypes { create("staging") {} }
 }
+// [END android_build_troubleshoot_variant_matching_error]
 
 /*
  * Investigating build issues involving the execution phase
  */
+// [START android_build_troubleshoot_bad_task]
 @CacheableTask
 abstract class BadTask : DefaultTask() {
 
@@ -64,6 +67,7 @@ abstract class BadTask : DefaultTask() {
 tasks.register<BadTask>("badTask") {
   output.set(layout.buildDirectory.file("badtask"))
 }
+// [END android_build_troubleshoot_bad_task]
 
 abstract class MyJavaExecTask @Inject constructor(
   private val execOps: ExecOperations,
